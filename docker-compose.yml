@@ -1,0 +1,13 @@
+services:
+  task-manager:
+    build: .
+    container_name: task-manager-sast
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - ./evidencias:/app/evidencias
+    environment:
+      - FLASK_ENV=development
+      - APP_SECRET_KEY=${APP_SECRET_KEY:-change-me-in-env}

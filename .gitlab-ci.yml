@@ -1,0 +1,27 @@
+stages:
+  - validate
+  - security
+
+validate:
+  stage: validate
+  image: python:3.11-slim
+  script:
+    - python --version
+    - test -f Dockerfile
+    - test -f docker-compose.yml
+    - test -f requirements.txt
+    - test -d app
+
+sast_bandit:
+  stage: security
+  image: python:3.11-slim
+  script:
+    - pip install --no-cache-dir -r requirements.txt
+    - mkdir -p evidencias
+    - bandit -r app/ -f json -o evidencias/bandit-report.json || true
+    - test -f evidencias/bandit-report.json
+  artifacts:
+    when: always
+    paths:
+      - evidencias/bandit-report.json
+  allow_failure: true
