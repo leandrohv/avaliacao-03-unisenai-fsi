@@ -4,24 +4,11 @@
 
 ### Comando executado
 
-```bash
-cd task-manager-sast
-tree -a -L 3
-./scripts/setup_repo.sh
-tree -a -L 3 > evidencias/estrutura-projeto.txt
-```
-
 ### Resultado obtido
-
-Cole aqui a saída do comando ou descreva o resultado.
 
 ### Evidência gerada
 
-Exemplo: `evidencias/estrutura-projeto.txt`
-
 ### Análise técnica
-
-Explique brevemente o que foi validado.
 
 ---
 
